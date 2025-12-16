@@ -1,4 +1,4 @@
-# MatriAI 💍
+# MatriAI 
 
 **AI-Powered Matrimonial Matching Platform**
 
@@ -6,7 +6,7 @@ A modern matchmaking platform that uses semantic search, vector embeddings, and 
 
 ---
 
-## 🤖 AI Workflow - How Intelligence Works
+##AI Workflow - How Intelligence Works
 
 MatriAI uses **3 AI components** working together:
 
