@@ -1,0 +1,383 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* FKGrotesk Font - using Arial as fallback */
+@font-face {
+  font-family: 'FKGrotesk';
+  src: local('FK Grotesk'), local('FKGrotesk'), local('Arial');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'FKGrotesk';
+  src: local('FK Grotesk Bold'), local('FKGrotesk-Bold'), local('Arial Bold');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  /* MatriAI Brand Colors */
+  --primary: #FF5F02;          /* Orange */
+  --primary-foreground: #FFFFFF;
+  --accent: #072C2C;           /* Dark Teal */
+  --accent-foreground: #FFFFFF;
+  --background: #F8FAF0;       /* Cream */
+  --foreground: #000000;       /* Black */
+  
+  /* Derived colors */
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+  --secondary: #E8EAE0;
+  --secondary-foreground: #000000;
+  --muted: #E0E2D8;
+  --muted-foreground: #666666;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #D0D2C8;
+  --input: #FFFFFF;
+  --ring: #FF5F02;
+  
+  /* Charts */
+  --chart-1: #FF5F02;
+  --chart-2: #072C2C;
+  --chart-3: #F8FAF0;
+  --chart-4: #FFB380;
+  --chart-5: #0A4A4A;
+  
+  /* Design tokens */
+  --radius: 0px;
+  --spacing-base: 8px;
+  
+  /* Sidebar */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #FF5F02;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #072C2C;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #D0D2C8;
+  --sidebar-ring: #FF5F02;
+}
+
+.dark {
+  /* Dark mode - inverted */
+  --primary: #FF5F02;
+  --primary-foreground: #FFFFFF;
+  --accent: #0A4A4A;
+  --accent-foreground: #FFFFFF;
+  --background: #0A0A0A;
+  --foreground: #F8FAF0;
+  
+  --card: #141414;
+  --card-foreground: #F8FAF0;
+  --popover: #141414;
+  --popover-foreground: #F8FAF0;
+  --secondary: #1F1F1F;
+  --secondary-foreground: #F8FAF0;
+  --muted: #2A2A2A;
+  --muted-foreground: #A0A0A0;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #2A2A2A;
+  --input: #1F1F1F;
+  --ring: #FF5F02;
+  
+  --sidebar: #0A0A0A;
+  --sidebar-foreground: #F8FAF0;
+  --sidebar-primary: #FF5F02;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1F1F1F;
+  --sidebar-accent-foreground: #F8FAF0;
+  --sidebar-border: #2A2A2A;
+  --sidebar-ring: #FF5F02;
+}
+
+@theme inline {
+  --font-sans: "FKGrotesk", "Arial", sans-serif;
+  --font-mono: "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'FKGrotesk', Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  h4 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+/* Swipe animations */
+@keyframes swipeLeft {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-150%) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeRight {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(150%) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cardEnter {
+  0% {
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-like {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-swipe-left {
+  animation: swipeLeft 0.4s ease-out forwards;
+}
+
+.animate-swipe-right {
+  animation: swipeRight 0.4s ease-out forwards;
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.3s ease-out;
+}
+
+.animate-pulse-like {
+  animation: pulse-like 0.3s ease-out;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-smooth-fast {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 16px 32px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #E55502;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  padding: 16px 32px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #0A4A4A;
+  transform: translateY(-1px);
+}
+
+/* Action buttons */
+.btn-like {
+  background-color: #22C55E;
+  color: white;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-like:hover {
+  background-color: #16A34A;
+  transform: scale(1.1);
+}
+
+.btn-dislike {
+  background-color: #EF4444;
+  color: white;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-dislike:hover {
+  background-color: #DC2626;
+  transform: scale(1.1);
+}
+
+/* Card styles */
+.profile-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Progress indicator */
+.progress-step {
+  width: 32px;
+  height: 4px;
+  background-color: var(--muted);
+  transition: all 0.3s ease;
+}
+
+.progress-step.active {
+  background-color: var(--primary);
+}
+
+.progress-step.completed {
+  background-color: var(--accent);
+}

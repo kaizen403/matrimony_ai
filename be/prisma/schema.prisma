@@ -1,0 +1,142 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+model User {
+  id                String           @id @default(uuid())
+  name              String?
+  age               Int
+  gender            String
+  maritalStatus     String?          @map("marital_status")
+  caste             String?
+  sect              String?
+  religion          String?
+  state             String?
+  city              String?
+  education         String?
+  occupation        String?
+  income            String?
+  about             String?
+  partnerPreference String?          @map("partner_preference")
+  
+  // Physical attributes
+  height            Int?             // in cm
+  weight            Int?             // in kg
+  complexion        String?          // Fair, Wheatish, Dark
+  bodyType          String?          @map("body_type") // Slim, Average, Athletic, Heavy
+  
+  // Lifestyle
+  diet              String?          // Vegetarian, Non-Vegetarian, Eggetarian, Vegan
+  smoking           String?          // Never, Occasionally, Regularly
+  drinking          String?          // Never, Occasionally, Regularly
+  
+  // Cultural
+  motherTongue      String?          @map("mother_tongue")
+  familyType        String?          @map("family_type") // Nuclear, Joint
+  familyStatus      String?          @map("family_status") // Middle Class, Upper Middle, Rich
+  
+  // Horoscope (optional)
+  manglik           String?          // Yes, No, Doesn't Matter
+  
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+  searchProfile     SearchProfile?
+  viewsAsViewed     UserAnalytics[]  @relation("ViewedRelation")
+  viewsAsViewer     UserAnalytics[]  @relation("ViewerRelation")
+  cluster           UserCluster?
+  embedding         UserEmbedding?
+
+  @@index([gender])
+  @@index([age])
+  @@index([caste])
+  @@index([state])
+  @@index([religion])
+  @@index([maritalStatus])
+  @@index([diet])
+  @@index([height])
+  @@map("users")
+}
+
+model UserEmbedding {
+  id        String                 @id @default(uuid())
+  userId    String                 @unique @map("user_id")
+  content   String
+  embedding Unsupported("vector")?
+  createdAt DateTime               @default(now()) @map("created_at")
+  updatedAt DateTime               @updatedAt @map("updated_at")
+  user      User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_embeddings")
+}
+
+model UserAnalytics {
+  id               String   @id @default(uuid())
+  viewerId         String   @map("viewer_id")
+  viewedProfileId  String   @map("viewed_profile_id")
+  timeSpentSeconds Int      @default(0) @map("time_spent_seconds")
+  interactionType  String   @default("view") @map("interaction_type")
+  timestamp        DateTime @default(now())
+  viewedProfile    User     @relation("ViewedRelation", fields: [viewedProfileId], references: [id], onDelete: Cascade)
+  viewer           User     @relation("ViewerRelation", fields: [viewerId], references: [id], onDelete: Cascade)
+
+  @@index([viewerId])
+  @@index([viewedProfileId])
+  @@index([timestamp])
+  @@map("user_analytics")
+}
+
+model UserCluster {
+  id        String   @id @default(uuid())
+  userId    String   @unique @map("user_id")
+  clusterId Int      @map("cluster_id")
+  features  Json?
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([clusterId])
+  @@map("user_clusters")
+}
+
+model ClusterMetadata {
+  id        String   @id
+  data      Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("cluster_metadata")
+}
+
+model SearchProfile {
+  id              String    @id @default(uuid())
+  userId          String    @unique @map("user_id")
+  name            String    @default("Default")
+  minAge          Int?      @map("min_age")
+  maxAge          Int?      @map("max_age")
+  ageTolerance    Int       @default(5) @map("age_tolerance")
+  caste           String?
+  sect            String?
+  religion        String?
+  maritalStatus   String?   @map("marital_status")
+  state           String?
+  states          String[]  @default([]) // Multi-state preference
+  diet            String?   // Preferred diet
+  minHeight       Int?      @map("min_height")
+  maxHeight       Int?      @map("max_height")
+  preferenceText  String?   @map("preference_text")
+  lastSearchAt    DateTime? @map("last_search_at")
+  lastResultIds   String[]  @default([]) @map("last_result_ids")
+  viewedResultIds String[]  @default([]) @map("viewed_result_ids")
+  lastOffset      Int       @default(0) @map("last_offset")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("search_profiles")
+}

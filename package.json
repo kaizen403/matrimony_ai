@@ -1,0 +1,20 @@
+{
+  "name": "matriai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n \"BE,FE\" -c \"yellow,cyan\" \"npm run dev:be\" \"npm run dev:fe\"",
+    "dev:be": "cd be && pnpm dev",
+    "dev:fe": "cd fe && pnpm dev",
+    "build": "npm run build:be && npm run build:fe",
+    "build:be": "cd be && pnpm build",
+    "build:fe": "cd fe && pnpm build",
+    "db:generate": "cd be && pnpm db:generate",
+    "db:push": "cd be && pnpm db:push",
+    "db:seed": "cd be && pnpm db:seed",
+    "install:all": "cd be && pnpm install && cd ../fe && pnpm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
